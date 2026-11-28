@@ -9,8 +9,15 @@
           <h2>{{ data?.overall_type }}</h2>
           <span class="sub-label">Your Core Profile: {{ data?.core_preference?.summary }}</span>
         </div>
+
+        <div class="generate-icon">
+          <button mat-icon-button (click)="openSummary()" [disabled]="isLoading">
+            <mat-icon>psychology_alt</mat-icon>
+          </button>
+        </div>
+
       </div>
-      
+
       <div class="spec-chips">
         <div class="spec-chip-group">
           <span class="chip-label">ALC</span>
