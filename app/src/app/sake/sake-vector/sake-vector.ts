@@ -50,6 +50,10 @@ export class SakeVector {
     }).then(res => {
       this.isLoading = false
       this.analysis = {prompt: this.text, result: JSON.stringify(res.data.summary)}
+    }).catch(err => {
+      this.snackBar.open('Error occurred while checking sake match.', 'Close', { duration: 5000 });
+    }).finally(() => {
+      this.isLoading = false
     });
   }
 
