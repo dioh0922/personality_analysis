@@ -1,17 +1,20 @@
-import { Component, Input } from '@angular/core';
+import { Component, Inject, Optional } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 
 @Component({
   selector: 'sake-generated-summary',
-  imports: [CommonModule, MatCardModule, MatListModule, MatIconModule],
+  imports: [CommonModule, MatCardModule, MatListModule, MatIconModule, MatDialogModule],
   templateUrl: './generated-summary.html',
   styleUrl: './generated-summary.css',
 })
 export class GeneratedSummary {
-  @Input() data: any = null;
+  constructor(
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: any = null
+  ) {}
 
   get result() {
     return this.data?.result ?? this.data;

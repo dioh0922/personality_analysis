@@ -3,13 +3,14 @@ import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 import { VectorService } from '../../services/vector-service';
 import { GeneratedSummary } from './generated-summary/generated-summary';
 
 @Component({
   selector: 'sake-summary',
-  imports: [MatCardModule, MatListModule, MatIconModule],
+  imports: [MatCardModule, MatListModule, MatIconModule, MatProgressSpinner],
   templateUrl: './sake-summary.html',
   styleUrl: './sake-summary.css',
 })
@@ -21,6 +22,7 @@ export class SakeSummary {
   ) {}
   isGenerate = false;
   isLoading = false;
+  private generatedData: any = null;
   openSummary = () => {
     if(!this.isGenerate){
       this.generateSummary();
@@ -32,10 +34,10 @@ export class SakeSummary {
     this.isLoading = true;
     this.vectorService.getSakeFavoriteVector()
     .then((res: any) => {
-      this.data = res;
+      this.generatedData = res.data.result;
     })
     .catch((err: any) => {
-      this.data = {summary: err};
+      this.generatedData = {summary: err};
     }).finally(() => {
       this.isGenerate = true;
       this.isLoading = false;
@@ -44,7 +46,9 @@ export class SakeSummary {
   }
   private openDialog = () => {
     this.dialog.open(GeneratedSummary, {
-      data: this.data ?? {summary : "none"},
+      data: this.generatedData ?? {summary : "none"},
+      maxWidth: '95vw',
+      maxHeight: '90vh',
     });
   }
 }
