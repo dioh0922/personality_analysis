@@ -3,10 +3,9 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { SakeSummary } from './sake-summary/sake-summary';
 import { SakeVector } from './sake-vector/sake-vector';
 import { DatabaseService } from '../services/database-service';
-import { GeneratedSummary } from './sake-summary/generated-summary/generated-summary';
 @Component({
   selector: 'app-sake',
-  imports: [MatTabsModule, SakeSummary, SakeVector, GeneratedSummary],
+  imports: [MatTabsModule, SakeSummary, SakeVector],
   templateUrl: './sake.html',
   styleUrl: './sake.css',
 })
