@@ -1,5 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { DatePipe, JsonPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { MatDialogRef, MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,7 +10,6 @@ import { MatButtonModule } from '@angular/material/button';
   standalone: true,
   imports: [
     DatePipe,
-    JsonPipe,
     MatDialogModule,
     MatCardModule,
     MatIconModule,

@@ -19,7 +19,6 @@ import axios from 'axios';
     MatIconModule,
     MatProgressSpinnerModule,
     MatDialogModule,
-    VectorResultDialog,
   ],
   templateUrl: './vector-history.html',
   styleUrl: './vector-history.css',

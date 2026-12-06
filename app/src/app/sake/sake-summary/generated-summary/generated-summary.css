@@ -1,4 +1,10 @@
 /* Base Styles (Inorganic / Light Theme default) */
+.summary-dialog-content {
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 0;
+}
+
 .sake-summary-container {
   display: flex;
   flex-direction: column;
