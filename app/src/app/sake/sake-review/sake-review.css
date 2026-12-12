@@ -3,26 +3,8 @@ mat-dialog-content {
   flex-direction: column;
 }
 
-.review-form-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 16px;
+sake-review-form {
   width: 100%;
-}
-
-.full-width {
-  width: 100%;
-}
-
-.row {
-  display: flex;
-  gap: 16px;
-  width: 100%;
-}
-
-.half-width {
-  flex: 1;
 }
 
 .dialog-part {
@@ -37,10 +19,9 @@ mat-dialog-content {
     align-items: flex-start;
   }
 
-  .review-form-container {
+  sake-review-form {
     flex: 1;
     min-width: 450px;
-    padding-top: 0;
   }
 
   .dialog-part {
@@ -51,12 +32,4 @@ mat-dialog-content {
     padding-left: 24px;
     height: 100%;
   }
-}
-
-mat-dialog-actions {
-  padding: 16px 24px;
-}
-
-mat-form-field {
-  margin-bottom: 4px;
 }
