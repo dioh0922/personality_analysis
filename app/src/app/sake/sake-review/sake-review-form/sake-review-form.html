@@ -1,0 +1,85 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="review-form-container">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>銘柄名</mat-label>
+    <input
+      matInput
+      formControlName="name"
+      [maxlength]="limits.nameMaxLength"
+      placeholder="例：獺祭"
+    />
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <mat-error>銘柄名を入力してください（{{ limits.nameMaxLength }}文字以内）</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>スコア (0-10)</mat-label>
+      <input
+        matInput
+        formControlName="score"
+        type="number"
+        [min]="limits.scoreMin"
+        [max]="limits.scoreMax"
+        step="1"
+      />
+      @if (form.controls.score.touched && form.controls.score.invalid) {
+        <mat-error>0〜10の整数を入力してください</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>印象</mat-label>
+      <mat-select formControlName="sentiment">
+        @for (item of sentiments; track item) {
+          <mat-option [value]="item">{{ item }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>理由</mat-label>
+    <input
+      matInput
+      formControlName="reason"
+      [maxlength]="limits.reasonMaxLength"
+      placeholder="味の感想など"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>レビュー本文</mat-label>
+    <textarea
+      matInput
+      formControlName="review"
+      [maxlength]="limits.reviewMaxLength"
+      rows="4"
+      placeholder="詳細なレビューを入力してください"
+    ></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>タグ（複数選択）</mat-label>
+    <mat-select formControlName="tags" multiple>
+      @for (item of tagOptions; track item.value) {
+        <mat-option [value]="item.value">{{ item.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (errorMessage) {
+    <p class="form-error-message" role="alert">{{ errorMessage }}</p>
+  }
+
+  <div class="form-actions">
+    @if (showCancel) {
+      <button mat-button type="button" (click)="cancel()" color="primary" [disabled]="isBusy">
+        キャンセル
+      </button>
+    }
+    <button mat-raised-button type="submit" color="primary" [disabled]="isBusy">
+      {{ submitLabel }}
+    </button>
+  </div>
+</form>

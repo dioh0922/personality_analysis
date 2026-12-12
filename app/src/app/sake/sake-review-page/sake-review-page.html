@@ -1,0 +1,64 @@
+<div class="standalone-container">
+  @if (!authService.authReady()) {
+    <mat-card class="standalone-card center-card">
+      <mat-card-content class="loading-box">
+        <mat-spinner diameter="36"></mat-spinner>
+        <p>認証状態を確認しています...</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (!authService.isLoggedIn()) {
+    <mat-card class="standalone-card center-card">
+      <mat-card-header>
+        <mat-card-title>酒レビュー投稿</mat-card-title>
+        <mat-card-subtitle>登録にはログインが必要です</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content class="auth-gate-content">
+        <p>許可されていないユーザからの登録を防ぐため、Googleアカウントでログインしてください。</p>
+        @if (loginError) {
+          <p class="auth-error" role="alert">{{ loginError }}</p>
+        }
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="login()"
+          [disabled]="isLoggingIn"
+        >
+          Googleでログイン
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  } @else {
+    <mat-card class="standalone-card">
+      <mat-card-header class="standalone-header">
+        <div>
+          <mat-card-title>酒レビューを投稿</mat-card-title>
+          <mat-card-subtitle>
+            {{ authService.currentUser()?.displayName || authService.currentUser()?.email || 'ログイン済み' }}
+          </mat-card-subtitle>
+        </div>
+        <button mat-stroked-button color="warn" type="button" (click)="logout()">
+          ログアウト
+        </button>
+      </mat-card-header>
+
+      <mat-card-content>
+        @if (submittedNotice) {
+          <div class="submitted-banner" role="status">
+            レビューを登録しました。続けて別のレビューを投稿できます。
+          </div>
+        }
+
+        <sake-review-form
+          [tagOptions]="tagOptions"
+          [sentiments]="sentiments"
+          [initialValues]="initialValues"
+          [showCancel]="false"
+          [externalLoading]="isLoadingOptions"
+          (submitted)="onSubmitted()"
+        ></sake-review-form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

@@ -1,36 +1,38 @@
 
-<mat-toolbar color="primary">
-  <button
-    matIconButton
-    class="example-icon"
-    aria-label="Example icon-button with menu icon"
-    [matMenuTriggerFor]="menu">
-    <mat-icon>menu</mat-icon>
-  </button>
-  <mat-menu #menu="matMenu">
-    <button mat-menu-item routerLink="/beer" >ビール</button>
-    <button mat-menu-item routerLink="/sake" >日本酒</button>
-    <button mat-menu-item routerLink="/vector" >ベクトル</button>
-    <button mat-menu-item [matMenuTriggerFor]="aiMenu" >AI検討</button>
-    <button mat-menu-item [matMenuTriggerFor]="evacuationMenu">退避</button>
-  </mat-menu>
-  <mat-menu #evacuationMenu="matMenu">
-    <button mat-menu-item><dump-beer></dump-beer></button>
-    <button mat-menu-item><dump-discussion></dump-discussion></button>
-    <button mat-menu-item><dump-sake></dump-sake></button>
-    <!-- 必要に応じて追加のサブメニューアイテムをここに -->
-  </mat-menu>
-  <mat-menu #aiMenu="matMenu">
-    <button mat-menu-item routerLink="/todo">タスク</button>
-    <button mat-menu-item routerLink="/recommend">おすすめ判定</button>
-    <button mat-menu-item routerLink="/discussion" >脳内会議</button>
-  </mat-menu>
+@if (!isStandalonePage()) {
+  <mat-toolbar color="primary">
+    <button
+      matIconButton
+      class="example-icon"
+      aria-label="Example icon-button with menu icon"
+      [matMenuTriggerFor]="menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item routerLink="/beer" >ビール</button>
+      <button mat-menu-item routerLink="/sake" >日本酒</button>
+      <button mat-menu-item routerLink="/vector" >ベクトル</button>
+      <button mat-menu-item [matMenuTriggerFor]="aiMenu" >AI検討</button>
+      <button mat-menu-item [matMenuTriggerFor]="evacuationMenu">退避</button>
+    </mat-menu>
+    <mat-menu #evacuationMenu="matMenu">
+      <button mat-menu-item><dump-beer></dump-beer></button>
+      <button mat-menu-item><dump-discussion></dump-discussion></button>
+      <button mat-menu-item><dump-sake></dump-sake></button>
+      <!-- 必要に応じて追加のサブメニューアイテムをここに -->
+    </mat-menu>
+    <mat-menu #aiMenu="matMenu">
+      <button mat-menu-item routerLink="/todo">タスク</button>
+      <button mat-menu-item routerLink="/recommend">おすすめ判定</button>
+      <button mat-menu-item routerLink="/discussion" >脳内会議</button>
+    </mat-menu>
 
-  <span>{{ title() }}</span>
-  <span style="flex: 1 1 auto;"></span>
-  <app-theme-switcher></app-theme-switcher>
-  <login-button></login-button>
-</mat-toolbar>
+    <span>{{ title() }}</span>
+    <span style="flex: 1 1 auto;"></span>
+    <app-theme-switcher></app-theme-switcher>
+    <login-button></login-button>
+  </mat-toolbar>
+}
 
 <div class="content">
   <router-outlet></router-outlet>
