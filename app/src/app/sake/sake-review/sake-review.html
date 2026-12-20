@@ -1,7 +1,6 @@
 <h2 mat-dialog-title>酒レビューを投稿</h2>
 <mat-dialog-content class="mat-typography">
   <sake-review-form
-    [tagOptions]="tagOptions"
     [sentiments]="sentiments"
     [externalLoading]="isLoading"
     (submitted)="onSubmitted()"

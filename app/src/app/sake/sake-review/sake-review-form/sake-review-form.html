@@ -59,15 +59,6 @@
     ></textarea>
   </mat-form-field>
 
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>タグ（複数選択）</mat-label>
-    <mat-select formControlName="tags" multiple>
-      @for (item of tagOptions; track item.value) {
-        <mat-option [value]="item.value">{{ item.label }}</mat-option>
-      }
-    </mat-select>
-  </mat-form-field>
-
   @if (errorMessage) {
     <p class="form-error-message" role="alert">{{ errorMessage }}</p>
   }
