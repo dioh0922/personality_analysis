@@ -9,7 +9,6 @@ import { AuthService } from '../../services/auth-service';
 import {
   SakeReviewInitialValues,
   SakeReviewService,
-  SakeTagOption,
   sanitizeSakeReviewQuery,
 } from '../../services/sake-review-service';
 import { SakeReviewForm } from '../sake-review/sake-review-form/sake-review-form';
@@ -39,15 +38,12 @@ export class SakeReviewPage implements OnInit, OnDestroy {
   protected loginError = '';
   protected submittedNotice = false;
   protected sentiments: string[] = [];
-  protected tagOptions: SakeTagOption[] = [];
   protected initialValues: Partial<SakeReviewInitialValues> | null = null;
 
   private optionsLoaded = false;
   private querySub?: Subscription;
 
   constructor() {
-    this.tagOptions = this.sakeReviewService.getDefaultTagOptions();
-
     effect(() => {
       const ready = this.authService.authReady();
       const loggedIn = this.authService.isLoggedIn();
@@ -100,7 +96,6 @@ export class SakeReviewPage implements OnInit, OnDestroy {
     this.isLoadingOptions = true;
     try {
       const data = await this.sakeReviewService.fetchReviewData();
-      this.tagOptions = data.tagOptions;
       this.sentiments = data.sentiments;
     } catch (error) {
       console.error('Error loading review options:', error);

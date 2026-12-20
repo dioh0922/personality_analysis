@@ -55,7 +55,6 @@ function integerValidator(control: AbstractControl): ValidationErrors | null {
   styleUrl: './sake-review-form.css',
 })
 export class SakeReviewForm implements OnChanges {
-  @Input() tagOptions: SakeTagOption[] = [];
   @Input() sentiments: string[] = [];
   @Input() initialValues: Partial<SakeReviewInitialValues> | null = null;
   @Input() showCancel = true;
