@@ -1,5 +1,5 @@
 <form [formGroup]="form" (ngSubmit)="submit()" class="review-form-container">
-  <mat-form-field appearance="outline" class="full-width">
+  <mat-form-field class="full-width">
     <mat-label>銘柄名</mat-label>
     <input
       matInput
@@ -13,7 +13,7 @@
   </mat-form-field>
 
   <div class="row">
-    <mat-form-field appearance="outline" class="half-width">
+    <mat-form-field class="half-width">
       <mat-label>スコア (0-10)</mat-label>
       <input
         matInput
@@ -28,7 +28,7 @@
       }
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="half-width">
+    <mat-form-field class="half-width">
       <mat-label>印象</mat-label>
       <mat-select formControlName="sentiment">
         @for (item of sentiments; track item) {
@@ -38,7 +38,7 @@
     </mat-form-field>
   </div>
 
-  <mat-form-field appearance="outline" class="full-width">
+  <mat-form-field class="full-width">
     <mat-label>理由</mat-label>
     <input
       matInput
@@ -48,7 +48,7 @@
     />
   </mat-form-field>
 
-  <mat-form-field appearance="outline" class="full-width">
+  <mat-form-field class="full-width">
     <mat-label>レビュー本文</mat-label>
     <textarea
       matInput
